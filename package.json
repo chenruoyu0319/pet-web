@@ -1,0 +1,37 @@
+{
+  "name": "pet-web",
+  "version": "1.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:standard": "vite --mode standard",
+    "check:public": "node scripts/check-public.mjs",
+    "release:public": "npm run verify:standard && node scripts/check-public.mjs --archive",
+    "typecheck": "vue-tsc --noEmit",
+    "test:classic": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test --test-concurrency=1 scripts/*.test.mjs",
+    "build": "vite build",
+    "build:personal": "vite build --mode personal",
+    "check:assets": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/check-classic-build.mjs",
+    "verify:standard": "npm run typecheck && npm run test:classic && npm run build && npm run check:assets -- --standard",
+    "verify": "npm run verify:standard && npm run check:assets -- --build-if-available",
+    "release:local": "npm run verify:standard && npm run build:personal && npm run check:assets && node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/release-local.mjs",
+    "preview": "vite preview",
+    "preview:personal": "vite preview --mode personal --host 127.0.0.1 --port 4173 --strictPort"
+  },
+  "dependencies": {
+    "lunar-typescript": "1.8.7",
+    "phaser": "4.2.1",
+    "vue": "3.5.46"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.11",
+    "typescript": "5.9.3",
+    "vite": "8.4.0",
+    "vue-tsc": "3.3.14"
+  }
+}

@@ -1,0 +1,446 @@
+{
+  "_bz": {
+    "name": "搬砖",
+    "charm": 0,
+    "intel": 0,
+    "strong": 1,
+    "desc": "把一车砖料送到工地。",
+    "id": "bz",
+    "yb": 10,
+    "education": {},
+    "needLevel": 2,
+    "useTime": 30
+  },
+  "_nwg": {
+    "name": "泥瓦工",
+    "charm": 0,
+    "intel": 1,
+    "strong": 1,
+    "desc": "在工地砌墙，检查每一道砖缝。",
+    "id": "nwg",
+    "yb": 30,
+    "needLevel": 4,
+    "useTime": 30,
+    "education": {
+      "labouring": 10
+    }
+  },
+  "_hj": {
+    "name": "花匠",
+    "charm": 10,
+    "intel": 0,
+    "strong": 0,
+    "desc": "照看花圃，给新苗换盆。",
+    "id": "hj",
+    "yb": 40,
+    "needLevel": 6,
+    "useTime": 30,
+    "education": {
+      "manner": 10
+    }
+  },
+  "_yd": {
+    "name": "园丁",
+    "charm": 0,
+    "intel": 10,
+    "strong": 0,
+    "desc": "修整公园里的树篱和草坪。",
+    "id": "yd",
+    "yb": 60,
+    "needLevel": 6,
+    "useTime": 30,
+    "education": {
+      "chinese": 10,
+      "art": 10
+    }
+  },
+  "_mj": {
+    "name": "木匠",
+    "charm": 0,
+    "intel": 10,
+    "strong": 0,
+    "desc": "按图纸为小屋制作木家具。",
+    "id": "mj",
+    "yb": 80,
+    "needLevel": 6,
+    "useTime": 30,
+    "education": {
+      "labouring": 10
+    }
+  },
+  "_jz": {
+    "name": "记者",
+    "charm": 0,
+    "intel": 1,
+    "strong": 0,
+    "desc": "采访街坊，记录社区新闻。",
+    "id": "jz",
+    "yb": 50,
+    "needLevel": 6,
+    "useTime": 30,
+    "education": {
+      "chinese": 10
+    }
+  },
+  "_ba": {
+    "name": "保安",
+    "charm": 0,
+    "intel": 0,
+    "strong": 10,
+    "desc": "巡查场馆，协助访客入场。",
+    "id": "ba",
+    "yb": 100,
+    "needLevel": 12,
+    "useTime": 30,
+    "education": {
+      "politics": 10,
+      "wushu": 10
+    }
+  },
+  "_yy": {
+    "name": "演员",
+    "charm": 5,
+    "intel": 5,
+    "strong": 8,
+    "desc": "排练台词，在舞台上演出。",
+    "id": "yy",
+    "yb": 150,
+    "needLevel": 12,
+    "useTime": 30,
+    "useArtt": {
+      "intel": 800,
+      "strong": 1000,
+      "charm": 800
+    },
+    "education": {
+      "manner": 31,
+      "labouring": 31
+    }
+  },
+  "_ls": {
+    "name": "律师",
+    "charm": 5,
+    "intel": 8,
+    "strong": 5,
+    "desc": "整理卷宗，为委托人提供咨询。",
+    "id": "ls",
+    "yb": 170,
+    "needLevel": 12,
+    "useTime": 30,
+    "useArtt": {
+      "intel": 1500,
+      "strong": 900,
+      "charm": 900
+    },
+    "education": {
+      "politics": 72
+    }
+  },
+  "_gs": {
+    "name": "歌手",
+    "intel": 5,
+    "strong": 5,
+    "charm": 8,
+    "desc": "为晚会排练独唱曲目。",
+    "id": "gs",
+    "yb": 190,
+    "useArtt": {
+      "intel": 1000,
+      "strong": 1000,
+      "charm": 1500
+    },
+    "needLevel": 12,
+    "useTime": 30,
+    "education": {
+      "music": 31
+    }
+  },
+  "_mhj": {
+    "name": "漫画家",
+    "intel": 9,
+    "strong": 6,
+    "charm": 6,
+    "desc": "用分镜讲述小镇的日常故事。",
+    "id": "mhj",
+    "yb": 210,
+    "needLevel": 12,
+    "useTime": 30,
+    "useArtt": {
+      "intel": 1800,
+      "strong": 1200,
+      "charm": 1200
+    },
+    "education": {
+      "art": 31,
+      "labouring": 31
+    }
+  },
+  "_jc": {
+    "name": "警察",
+    "intel": 9,
+    "strong": 6,
+    "charm": 6,
+    "desc": "为社区值勤，帮助走失的访客。",
+    "id": "jc",
+    "yb": 230,
+    "needLevel": 12,
+    "useTime": 30,
+    "useArtt": {
+      "intel": 1300,
+      "strong": 2000,
+      "charm": 1300
+    },
+    "education": {
+      "politics": 31,
+      "wushu": 72
+    }
+  },
+  "_cqz": {
+    "name": "词曲者",
+    "intel": 6,
+    "strong": 6,
+    "charm": 9,
+    "desc": "为乐团写一首新曲子。",
+    "id": "cqz",
+    "yb": 250,
+    "needLevel": 12,
+    "useTime": 30,
+    "useArtt": {
+      "intel": 1300,
+      "strong": 1300,
+      "charm": 2000
+    },
+    "education": {
+      "chinese": 31,
+      "music": 31
+    }
+  },
+  "_bj": {
+    "name": "编辑",
+    "charm": 7,
+    "intel": 10,
+    "strong": 7,
+    "desc": "校对稿件，安排本期版面。",
+    "id": "bj",
+    "yb": 270,
+    "needLevel": 12,
+    "useTime": 30,
+    "useArtt": {
+      "intel": 2400,
+      "strong": 1400,
+      "charm": 1400
+    },
+    "education": {
+      "chinese": 72
+    }
+  },
+  "_jl": {
+    "name": "教练",
+    "charm": 7,
+    "intel": 7,
+    "strong": 10,
+    "desc": "陪队员练习并记录成绩。",
+    "id": "jl",
+    "yb": 290,
+    "needLevel": 14,
+    "useTime": 30,
+    "useArtt": {
+      "charm": 1500,
+      "intel": 1500,
+      "strong": 2500
+    },
+    "education": {
+      "pe": 72
+    }
+  },
+  "_jg": {
+    "name": "教官",
+    "charm": 0,
+    "intel": 0,
+    "strong": 10,
+    "desc": "负责队列和集体训练。",
+    "id": "jg",
+    "yb": 300,
+    "needLevel": 14,
+    "useTime": 30,
+    "education": {
+      "pe": 72
+    },
+    "useArtt": {
+      "charm": 1500,
+      "intel": 1500,
+      "strong": 2000
+    }
+  },
+  "_sys": {
+    "name": "摄影师",
+    "charm": 10,
+    "intel": 7,
+    "strong": 7,
+    "desc": "记录集市里难忘的瞬间。",
+    "id": "sys",
+    "yb": 310,
+    "needLevel": 14,
+    "useTime": 30,
+    "useArtt": {
+      "charm": 2600,
+      "intel": 1600,
+      "strong": 1600
+    },
+    "education": {
+      "art": 72
+    }
+  },
+  "_jzs": {
+    "name": "建筑师",
+    "charm": 8,
+    "intel": 8,
+    "strong": 8,
+    "desc": "设计适合小镇的新建筑。",
+    "yb": 780,
+    "id": "jzs",
+    "needLevel": 14,
+    "useTime": 60,
+    "useArtt": {
+      "charm": 3000,
+      "intel": 3000,
+      "strong": 3000
+    },
+    "education": {
+      "art": 72,
+      "mathematics": 72
+    }
+  },
+  "_zhj": {
+    "name": "指挥家",
+    "charm": 8,
+    "intel": 8,
+    "strong": 8,
+    "desc": "带领乐团排练合奏。",
+    "id": "zhj",
+    "yb": 780,
+    "needLevel": 14,
+    "useTime": 60,
+    "education": {
+      "pe": 72,
+      "music": 72
+    },
+    "useArtt": {
+      "charm": 3000,
+      "intel": 3000,
+      "strong": 3000
+    }
+  },
+  "_zdx": {
+    "name": "科研人员",
+    "charm": 9,
+    "intel": 9,
+    "strong": 9,
+    "desc": "记录观察结果，整理实验报告。",
+    "id": "zdx",
+    "yb": 1024,
+    "needLevel": 14,
+    "useTime": 80,
+    "useArtt": {
+      "charm": 4000,
+      "intel": 4000,
+      "strong": 4000
+    },
+    "education": {
+      "chinese": 72,
+      "mathematics": 72,
+      "art": 72,
+      "pe": 72
+    }
+  },
+  "_wdj": {
+    "name": "武道家",
+    "charm": 8,
+    "intel": 8,
+    "strong": 9,
+    "desc": "演示基本功，指导学员练习。",
+    "id": "wdj",
+    "yb": 900,
+    "needLevel": 14,
+    "useTime": 60,
+    "education": {
+      "pe": 72,
+      "labouring": 72,
+      "wushu": 72
+    },
+    "useArtt": {
+      "charm": 2500,
+      "intel": 2500,
+      "strong": 3500
+    }
+  },
+  "_wrm": {
+    "name": "万人迷",
+    "charm": 9,
+    "intel": 8,
+    "strong": 8,
+    "desc": "参加社区见面会，回应观众提问。",
+    "id": "wrm",
+    "yb": 900,
+    "needLevel": 14,
+    "useTime": 60,
+    "education": {
+      "art": 72,
+      "music": 72,
+      "manner": 72
+    },
+    "useArtt": {
+      "charm": 3500,
+      "intel": 2500,
+      "strong": 2500
+    }
+  },
+  "_cww": {
+    "name": "宠物王",
+    "charm": 10,
+    "intel": 10,
+    "strong": 10,
+    "desc": "主持庆典，为优胜者颁奖。",
+    "id": "cww",
+    "yb": 1800,
+    "needLevel": 16,
+    "useTime": 100,
+    "education": {
+      "wushu": 168,
+      "politics": 168,
+      "manner": 168
+    },
+    "useArtt": {
+      "charm": 12000,
+      "intel": 12000,
+      "strong": 12000
+    }
+  },
+  "_spg": {
+    "name": "公务员",
+    "charm": 10,
+    "intel": 10,
+    "strong": 10,
+    "desc": "办理社区事务，解答居民疑问。",
+    "id": "spg",
+    "yb": 2048,
+    "needLevel": 16,
+    "useTime": 120,
+    "education": {
+      "chinese": 168,
+      "mathematics": 168,
+      "politics": 168,
+      "music": 168,
+      "art": 168,
+      "manner": 168,
+      "pe": 168,
+      "labouring": 168,
+      "wushu": 168
+    },
+    "useArtt": {
+      "charm": 15000,
+      "intel": 15000,
+      "strong": 15000
+    }
+  }
+}

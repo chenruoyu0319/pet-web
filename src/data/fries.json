@@ -1,0 +1,233 @@
+[
+  {
+    "fryid": 2,
+    "avator": 2,
+    "flag": 0,
+    "level": 0,
+    "price_yb": 2,
+    "quantity": 5,
+    "interval": 7200,
+    "sell_price": 2,
+    "name": "云尾鱼"
+  },
+  {
+    "fryid": 1,
+    "avator": 1,
+    "flag": 0,
+    "level": 3,
+    "price_yb": 5,
+    "quantity": 5,
+    "interval": 7200,
+    "sell_price": 3,
+    "name": "银线鱼"
+  },
+  {
+    "fryid": 3,
+    "avator": 3,
+    "flag": 0,
+    "level": 6,
+    "price_yb": 8,
+    "quantity": 5,
+    "interval": 7200,
+    "sell_price": 6,
+    "name": "翡翠鱼"
+  },
+  {
+    "fryid": 4,
+    "avator": 4,
+    "flag": 1,
+    "level": 3,
+    "price_yb": 6,
+    "quantity": 5,
+    "interval": 7200,
+    "sell_price": 3,
+    "name": "圆尾鳗"
+  },
+  {
+    "fryid": 33,
+    "avator": 33,
+    "flag": 0,
+    "level": 9,
+    "price_yb": 11,
+    "quantity": 5,
+    "interval": 7200,
+    "sell_price": 9,
+    "name": "小墨鱼"
+  },
+  {
+    "fryid": 5,
+    "avator": 5,
+    "flag": 1,
+    "level": 15,
+    "price_yb": 17,
+    "quantity": 5,
+    "interval": 7200,
+    "sell_price": 15,
+    "name": "芝麻鲶"
+  },
+  {
+    "fryid": 34,
+    "avator": 34,
+    "flag": 0,
+    "level": 12,
+    "price_yb": 14,
+    "quantity": 5,
+    "interval": 7200,
+    "sell_price": 12,
+    "name": "青玉鲟"
+  },
+  {
+    "fryid": 6,
+    "avator": 6,
+    "flag": 1,
+    "level": 18,
+    "price_yb": 20,
+    "quantity": 5,
+    "interval": 10800,
+    "sell_price": 18,
+    "name": "紫斑鱼"
+  },
+  {
+    "fryid": 17,
+    "avator": 17,
+    "flag": 0,
+    "level": 21,
+    "price_yb": 23,
+    "quantity": 5,
+    "interval": 7200,
+    "sell_price": 21,
+    "name": "星灯鱼"
+  },
+  {
+    "fryid": 8,
+    "avator": 8,
+    "flag": 0,
+    "level": 24,
+    "price_yb": 26,
+    "quantity": 5,
+    "interval": 7200,
+    "sell_price": 24,
+    "name": "玻璃鱼"
+  },
+  {
+    "fryid": 9,
+    "avator": 9,
+    "flag": 0,
+    "level": 27,
+    "price_yb": 29,
+    "quantity": 5,
+    "interval": 10800,
+    "sell_price": 27,
+    "name": "锦扇鱼"
+  },
+  {
+    "fryid": 13,
+    "avator": 13,
+    "flag": 0,
+    "level": 33,
+    "price_yb": 35,
+    "quantity": 5,
+    "interval": 7200,
+    "sell_price": 33,
+    "name": "蓝光鱼"
+  },
+  {
+    "fryid": 14,
+    "avator": 14,
+    "flag": 1,
+    "level": 30,
+    "price_yb": 32,
+    "quantity": 5,
+    "interval": 10800,
+    "sell_price": 30,
+    "name": "月翼鱼"
+  },
+  {
+    "fryid": 11,
+    "avator": 11,
+    "flag": 0,
+    "level": 39,
+    "price_yb": 41,
+    "quantity": 5,
+    "interval": 7200,
+    "sell_price": 39,
+    "name": "橘纹鱼"
+  },
+  {
+    "fryid": 15,
+    "avator": 15,
+    "flag": 1,
+    "level": 36,
+    "price_yb": 38,
+    "quantity": 5,
+    "interval": 7200,
+    "sell_price": 36,
+    "name": "长尾剑"
+  },
+  {
+    "fryid": 16,
+    "avator": 16,
+    "flag": 0,
+    "level": 42,
+    "price_yb": 44,
+    "quantity": 5,
+    "interval": 7200,
+    "sell_price": 42,
+    "name": "斑点鱼"
+  },
+  {
+    "fryid": 20,
+    "avator": 20,
+    "flag": 1,
+    "level": 45,
+    "price_yb": 47,
+    "quantity": 5,
+    "interval": 7200,
+    "sell_price": 45,
+    "name": "青壳虾"
+  },
+  {
+    "fryid": 21,
+    "avator": 21,
+    "flag": 1,
+    "level": 20,
+    "price_yb": 30,
+    "quantity": 5,
+    "interval": 7200,
+    "sell_price": 35,
+    "name": "凤冠鱼"
+  },
+  {
+    "fryid": 23,
+    "avator": 23,
+    "flag": 1,
+    "level": 34,
+    "price_yb": 81,
+    "quantity": 5,
+    "interval": 14400,
+    "sell_price": 32,
+    "name": "丹霞鱼"
+  },
+  {
+    "fryid": 28,
+    "avator": 28,
+    "flag": 1,
+    "level": 20,
+    "price_yb": 30,
+    "quantity": 5,
+    "interval": 7200,
+    "sell_price": 40,
+    "name": "小狮鱼"
+  },
+  {
+    "fryid": 32,
+    "avator": 32,
+    "flag": 0,
+    "level": 55,
+    "price_yb": 140,
+    "quantity": 5,
+    "interval": 7200,
+    "sell_price": 80,
+    "name": "海蓝鲸"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "src/classic-catalog.json": "ccaea141d68f005f206876d8b6e3fc47a1ec4cfe1972eb314f40dc438fc3992d",
+  "src/classic-game-catalog.json": "f73fb3f38154ec56a0ea4ca4905cfe11ee9ae27687cf85ac97e2eae617ac985f",
+  "src/classic-signin-pools.json": "fd8d9e7e7af264afcbbb08c4223efd0a7a9eac8c6381f65f76292f7c8ece48d0",
+  "src/classic-signin-retired.json": "d18dbb40311c7c11d192735d5f8496c4781454e8213d36b33468dedea0f1c0ee",
+  "src/ClassicCareApp.vue": "fa96e806d11bcc1bbc93b8df5a2b568eafb87f909aacf0299be8d573ca37732b",
+  "src/classic-speech.ts": "cddde16202f3a36252b0cb550928cd9d3595d2573fcb70543af05c3edc3ea91e",
+  "src/classic-work.ts": "5970e16a875bc7a34fbf8f8e4721121ef95f09132efee2094c815ae8209c3b89",
+  "src/classic-calendar.ts": "7de8d2e6d6206e3a2b0fa97e5ed125862eb95a54ae0120f6dff6338a04fee9f5",
+  "src/data/album.json": "a7a54d15570a9695c732fdea9d41472f67fabba9a352cae86c695082d5085f6c",
+  "src/data/china.json": "7e8b836c8d77ba7d8120254b6091512f1073f6f0eaedd8d99ee48db6aaea2a66",
+  "src/data/exam.json": "1b47a0dfd1b5e58cefc4d395204a91a01102564cccdbf993560bda7aec79fc4a",
+  "src/data/fries.json": "b98a66e246cf3b6608c0c0f772850ebf5cb29cbb0cc883cab12ece1549bc1ba7",
+  "src/data/pool.json": "5e078fa0b2c5e40c46393624a568e0bbc5fc77599bf3e74e8b3ed00d749fe0bb",
+  "src/data/travel.json": "6f4b27f6409da7eb2dc746dc8124387be633785af198a8983d5353291f733d21",
+  "scripts/fixtures/work.json": "c720a409e7ecc7cabb7693976835d0d926fac69f05922c2debd6849e8a924eb3"
+}

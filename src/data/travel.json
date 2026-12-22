@@ -1,0 +1,461 @@
+[
+  {
+    "name": "北京市",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把北京市的红墙边的飞鸟画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在北京市多停留了一会儿，想记住红墙边的飞鸟。",
+        "submitText": "留作纪念"
+      },
+      {
+        "tolk": "[host]，今天我学会了给明信片盖纪念章。",
+        "submitText": "看看印章"
+      }
+    ]
+  },
+  {
+    "name": "天津市",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把天津市的窗边的木刻画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在天津市多停留了一会儿，想记住窗边的木刻。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "河北省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把河北省的白石台阶画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在河北省多停留了一会儿，想记住白石台阶。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "山西省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把山西省的山脚的晚霞画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在山西省多停留了一会儿，想记住山脚的晚霞。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "内蒙古自治区",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把内蒙古自治区的风里的牧草画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在内蒙古自治区多停留了一会儿，想记住风里的牧草。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "辽宁省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把辽宁省的金黄的银杏画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在辽宁省多停留了一会儿，想记住金黄的银杏。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "吉林省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把吉林省的雪地的小路画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在吉林省多停留了一会儿，想记住雪地的小路。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "黑龙江省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把黑龙江省的河面上的冰灯画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在黑龙江省多停留了一会儿，想记住河面上的冰灯。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "上海市",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把上海市的码头的汽笛画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在上海市多停留了一会儿，想记住码头的汽笛。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "江苏省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把江苏省的石桥边的小船画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在江苏省多停留了一会儿，想记住石桥边的小船。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "浙江省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把浙江省的雨后的茶园画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在浙江省多停留了一会儿，想记住雨后的茶园。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "安徽省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把安徽省的远山的云雾画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在安徽省多停留了一会儿，想记住远山的云雾。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "福建省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把福建省的沿海的木栈道画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在福建省多停留了一会儿，想记住沿海的木栈道。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "江西省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把江西省的瓷碗上的青花画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在江西省多停留了一会儿，想记住瓷碗上的青花。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "山东省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把山东省的海边的灯塔画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在山东省多停留了一会儿，想记住海边的灯塔。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "河南省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把河南省的古城的灯笼画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在河南省多停留了一会儿，想记住古城的灯笼。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "湖北省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把湖北省的岸边的樱花画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在湖北省多停留了一会儿，想记住岸边的樱花。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "湖南省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把湖南省的清晨的荷塘画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在湖南省多停留了一会儿，想记住清晨的荷塘。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "广东省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把广东省的老街的骑楼画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在广东省多停留了一会儿，想记住老街的骑楼。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "广西壮族自治区",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把广西壮族自治区的水上的竹筏画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在广西壮族自治区多停留了一会儿，想记住水上的竹筏。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "海南省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把海南省的椰树的影子画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在海南省多停留了一会儿，想记住椰树的影子。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "重庆市",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把重庆市的江面的渡船画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在重庆市多停留了一会儿，想记住江面的渡船。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "四川省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把四川省的竹林的小径画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在四川省多停留了一会儿，想记住竹林的小径。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "贵州省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把贵州省的石板路旁的野花画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在贵州省多停留了一会儿，想记住石板路旁的野花。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "云南省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把云南省的雨里的彩伞画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在云南省多停留了一会儿，想记住雨里的彩伞。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "西藏自治区",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把西藏自治区的远处的雪峰画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在西藏自治区多停留了一会儿，想记住远处的雪峰。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "陕西省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把陕西省的城墙边的风筝画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在陕西省多停留了一会儿，想记住城墙边的风筝。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "甘肃省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把甘肃省的黄沙上的脚印画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在甘肃省多停留了一会儿，想记住黄沙上的脚印。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "青海省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把青海省的湖水里的云彩画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在青海省多停留了一会儿，想记住湖水里的云彩。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "宁夏回族自治区",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把宁夏回族自治区的夜色中的星空画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在宁夏回族自治区多停留了一会儿，想记住夜色中的星空。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "新疆维吾尔自治区",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把新疆维吾尔自治区的风吹过的白杨画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在新疆维吾尔自治区多停留了一会儿，想记住风吹过的白杨。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "台湾省",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把台湾省的街角的茶馆画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在台湾省多停留了一会儿，想记住街角的茶馆。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "香港特别行政区",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把香港特别行政区的水面的渔船画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在香港特别行政区多停留了一会儿，想记住水面的渔船。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "澳门特别行政区",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把澳门特别行政区的路边的彩砖画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在澳门特别行政区多停留了一会儿，想记住路边的彩砖。",
+        "submitText": "留作纪念"
+      }
+    ]
+  },
+  {
+    "name": "南海诸岛",
+    "extraordinaryEncounter": [
+      {
+        "tolk": "[host]，我把南海诸岛的晶莹的浪花画在了明信片上。",
+        "submitText": "收好画片"
+      },
+      {
+        "tolk": "我在南海诸岛多停留了一会儿，想记住晶莹的浪花。",
+        "submitText": "留作纪念"
+      }
+    ]
+  }
+]

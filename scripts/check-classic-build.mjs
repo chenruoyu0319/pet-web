@@ -10,6 +10,7 @@ import { assetRoot, classicAssetFiles, hasPersonalAssets } from '../vite.config.
 // Check the emitted files, including assets loaded lazily by windows that start closed.
 assert.ok(existsSync('dist/index.html'), 'Missing build: dist')
 assert.ok(!existsSync('dist/__classic-pet'), 'Personal assets leaked into the standard build')
+assert.ok(!readFileSync('dist/index.html', 'utf8').includes('ruffle.js'), 'Standard edition must not preload Ruffle')
 if (process.argv.includes('--standard')) {
   console.log('Standard build isolated.')
   process.exit(0)
@@ -24,6 +25,18 @@ if (process.argv.includes('--build-if-available')) {
 }
 assert.ok(existsSync('dist-personal/index.html'), 'Missing build: dist-personal')
 const root = 'dist-personal/__classic-pet'
+assert.match(readFileSync('dist-personal/index.html', 'utf8'), /__classic-pet\/ruffle\.js\?v=2/)
+const runtime = readFileSync(join(root, 'ruffle.js'), 'utf8')
+assert.match(runtime, /preparePetWasm/)
+new Function(runtime) // Parse only, without executing the vendor script.
+const hd = existsSync(join(assetRoot, 'extras/portraits'))
+if (hd) {
+  for (const [file] of portraitFiles) {
+    const png = readFileSync(join(root, file))
+    assert.ok(png.readUInt32BE(16) >= 800 && png.readUInt32BE(20) === png.readUInt32BE(16), file)
+    assert.equal(png[25], 6, 'Expected an RGBA portrait: ' + file)
+  }
+}
 const files = new Set(readdirSync(root))
 assert.deepEqual(files, new Set(classicAssetFiles().keys()), 'Personal build does not match the asset manifest')
 const archive = personalCatalog(assetRoot)

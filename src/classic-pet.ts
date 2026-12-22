@@ -10,20 +10,19 @@ interface RufflePlayer extends HTMLElement {
   traceObserver: (message: string) => void
 }
 
-type RuffleSource = { createPlayer(): RufflePlayer }
+type RuffleSource = { createPlayer(): RufflePlayer; preparePetWasm?(): Promise<unknown> }
 type RuffleWindow = Window & { RufflePlayer?: { newest(): RuffleSource } }
 
 const assetRoot = import.meta.env.BASE_URL + '__classic-pet/'
-// Ordinary clips use their duration. The interactive hatch signals its actual final frame.
 let runtimeLoad: Promise<void> | undefined
 
-async function withTimeout<T>(work: Promise<T>): Promise<T> {
+async function withTimeout<T>(work: Promise<T>, timeoutMs: number): Promise<T> {
   let timer: number | undefined
   try {
     return await Promise.race([
       work,
       new Promise<never>((_, reject) => {
-        timer = window.setTimeout(() => reject(new Error('Ruffle 加载超时')), 6000)
+        timer = window.setTimeout(() => reject(new Error('Ruffle 加载超时')), timeoutMs)
       }),
     ])
   } finally {
@@ -95,20 +94,46 @@ function waitForDrawnFrame(player: RufflePlayer, signal: AbortSignal): Promise<v
   })
 }
 
-function loadRuntime(): Promise<void> {
-  if ((window as RuffleWindow).RufflePlayer?.newest) return Promise.resolve()
-  if (runtimeLoad) return runtimeLoad
+async function loadScript() {
+  if ((window as RuffleWindow).RufflePlayer?.newest) return
   const script = document.createElement('script')
-  script.src = assetRoot + 'ruffle.js'
+  script.src = assetRoot + 'ruffle.js?v=2'
   const loaded = new Promise<void>((resolve, reject) => {
     script.onload = () => resolve()
     script.onerror = () => reject(new Error('无法加载 Ruffle'))
   })
   document.head.append(script)
-  runtimeLoad = withTimeout(loaded).finally(() => {
-    script.remove()
-    runtimeLoad = undefined
-  })
+  try { await withTimeout(loaded, 15_000) } finally { script.remove() }
+}
+
+async function retryOnce<T>(run: () => Promise<T>, signal?: AbortSignal): Promise<T> {
+  try { return await run() } catch (error) {
+    if (signal?.aborted) throw error
+    await new Promise<void>(resolve => {
+      const timer = window.setTimeout(finish, 750)
+      function finish() {
+        window.clearTimeout(timer)
+        signal?.removeEventListener('abort', finish)
+        resolve()
+      }
+      signal?.addEventListener('abort', finish, { once: true })
+    })
+    signal?.throwIfAborted()
+    return run()
+  }
+}
+
+export function preloadPetRuntime(): Promise<void> {
+  // Detaching an egg must not cancel the shared download needed for hatching.
+  if (!runtimeLoad) {
+    runtimeLoad = retryOnce(async () => {
+      await loadScript()
+      const source = (window as RuffleWindow).RufflePlayer?.newest()
+      if (!source) throw new Error('Ruffle 播放器未就绪')
+      // The network request aborts at 45 s. Allow time for compilation too.
+      if (source.preparePetWasm) await withTimeout(source.preparePetWasm(), 55_000)
+    }).finally(() => { runtimeLoad = undefined })
+  }
   return runtimeLoad
 }
 
@@ -181,7 +206,7 @@ export class ClassicPet {
   }
 
   private async attachPlayer() {
-    await loadRuntime()
+    await preloadPetRuntime()
     if (this.disposed) return
     const source = (window as RuffleWindow).RufflePlayer?.newest()
     if (!source) throw new Error('Ruffle 播放器未就绪')
@@ -306,17 +331,20 @@ export class ClassicPet {
     // Keep the previous pose visible while the next clip is still in transit.
     const request = new AbortController()
     if (restart) this.actionFetch = request
-    const deadline = window.setTimeout(() => request.abort(), 6000)
+    const signal = AbortSignal.any([request.signal, this.lifetime.signal])
     let data: Uint8Array
     try {
-      const response = await fetch(assetRoot + filename, { signal: AbortSignal.any([request.signal, this.lifetime.signal]) })
-      if (!response.ok) throw new Error('无法加载原版动画')
-      data = new Uint8Array(await response.arrayBuffer())
+      data = await retryOnce(async () => {
+        const response = await fetch(assetRoot + filename, {
+          signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
+        })
+        if (!response.ok) throw new Error('无法加载原版动画')
+        return new Uint8Array(await response.arrayBuffer())
+      }, signal)
     } finally {
-      window.clearTimeout(deadline)
       if (this.actionFetch === request) this.actionFetch = undefined
     }
-    if (this.disposed) return
+    if (signal.aborted) return
     const listener = new AbortController()
     const loadedData = new Promise<void>(resolve => {
       player.addEventListener('loadeddata', () => resolve(), { once: true, signal: listener.signal })
@@ -337,7 +365,7 @@ export class ClassicPet {
         unmuteOverlay: 'hidden',
         warnOnUnsupportedContent: false,
         preferredRenderer: 'canvas',
-      })]))
+      })]), 15_000)
       await this.loadingMovie
     } finally {
       this.loadingMovie = undefined

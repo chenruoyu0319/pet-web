@@ -15,6 +15,7 @@ import { meterTextures } from './src/classic-meter.ts'
 import { jobs } from './src/classic-work.ts'
 import { travelPhotos } from './src/classic-travel.ts'
 import { fryCatalog, pondModelIds } from './src/classic-pond.ts'
+import { prepareRuffle } from './scripts/ruffle-runtime.ts'
 
 // All paths are relative to the frontend checkout, even if Vite runs from elsewhere.
 const web = dirname(fileURLToPath(import.meta.url))
@@ -34,7 +35,10 @@ export function classicAssetFiles() {
   const catalog = personalCatalog(assetRoot)
   const files = new Map([
     ...classicFiles,
-    ...portraitFiles,
+    ...portraitFiles.map(([file, original]) => {
+      const hd = 'extras/portraits/' + file.slice('portrait-'.length)
+      return [file, existsSync(join(assetRoot, hd)) ? hd : original] as const
+    }),
     ...studyFiles.map(icon => ['study-' + icon, 'assets/img_res/study/' + icon] as const),
     ['study-status.gif', 'assets/active/study/xuexi00.gif'],
     ...jobs.map(({ id }) => [`job-${id}.png`, `assets/img_res/work/${id}.png`] as const),
@@ -103,6 +107,7 @@ function classicPetAssets(): Plugin {
 
   async function readAsset(name: string, source: string) {
     const data = await readFile(join(assetRoot, source))
+    if (name === 'ruffle.js') return prepareRuffle(data.toString('utf8'))
     if (!name.startsWith('core.ruffle.')) return prepareHatchMovie(name, data)
     // Closing a clip can reject pending WebAudio calls in this vendored Ruffle release.
     // Treat an already closed context as settled without changing the reference files.
@@ -114,6 +119,12 @@ function classicPetAssets(): Plugin {
 
   return {
     name: 'classic-pet-assets',
+    transformIndexHtml(_, context) {
+      const base = context.server?.config.base ?? './'
+      return [{ tag: 'link', attrs: {
+        rel: 'preload', as: 'script', href: base + '__classic-pet/ruffle.js?v=2',
+      }, injectTo: 'head-prepend' }]
+    },
     async generateBundle() {
       for (const [name, source] of files) {
         this.emitFile({ type: 'asset', fileName: '__classic-pet/' + name, source: await readAsset(name, source) })

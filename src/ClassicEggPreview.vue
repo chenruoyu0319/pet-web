@@ -36,7 +36,7 @@ watch(() => props.selected, selected => {
 <template>
   <span class="egg-preview" aria-hidden="true">
     <span ref="host" class="egg-player" />
-    <img class="egg-portrait" :src="portrait" alt="" width="140" height="140" />
+    <img class="egg-portrait" :src="portrait" alt="" width="140" height="140" fetchpriority="high" />
   </span>
 </template>
 

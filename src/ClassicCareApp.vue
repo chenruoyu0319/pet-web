@@ -23,7 +23,7 @@ import ClassicShop from './ClassicShop.vue'
 import { goodsById, goodsImage, isCareGood, type Good, type GoodsCategory, type TimedCategory } from './classic-catalog'
 import { purchaseGoods, type PurchaseLine } from './classic-shop'
 import { facePoints, portraitFile, type ClassicAction, type FaceAction } from './classic-looks'
-import { ClassicPet, type ClassicAppearance, type ClassicPose, type PetAction } from './classic-pet'
+import { ClassicPet, preloadPetRuntime, type ClassicAppearance, type ClassicPose, type PetAction } from './classic-pet'
 import { roomMenu, type MenuEntry, type MenuGroup } from './classic-menu'
 import { acknowledgeRevival, buryPet, canReadopt, diagnosis, medicineQuote, medicineUseDescription, remedies, treatmentSummary, useBagMedicine, visitClinic,
   type ClinicQuote, type MedicineQuote, type Remedy } from './classic-health'
@@ -773,7 +773,7 @@ function imagePath(name: string) {
 }
 
 function portraitPath(look: ClassicAppearance) {
-  return import.meta.env.BASE_URL + '__classic-pet/' + portraitFile(look)
+  return import.meta.env.BASE_URL + '__classic-pet/' + portraitFile(look) + '?v=2'
 }
 
 function menuImage(icon: string) {
@@ -2456,6 +2456,8 @@ onMounted(() => {
     const points = localStorage.getItem(hotspotKey)
     if (points === 'off' || points === 'visible') hotspots.value = points
   } catch { /* The save loader reports unavailable storage. */ }
+  // Start while reading the save, including when a reload returns to an unbroken egg.
+  if (artAvailable && !stillMotion.value) void preloadPetRuntime().catch(() => {})
   systemMotion.addEventListener('change', syncSystemMotion)
   syncVisible()
   scheduleIdle()
@@ -2652,6 +2654,7 @@ onUnmounted(() => {
           <p role="alert">破壳进度未保存</p>
           <button class="primary" type="button" @click="completeHatching">重新保存</button>
         </template>
+        <p v-else-if="arrival === 'loading'" role="status">正在准备破壳动画，首次加载可能需要一点时间…</p>
         <p v-else-if="artAvailable" role="status">{{ arrival === 'saving' ? '正在保存破壳进度…' : '正在破壳…' }}</p>
       </aside>
       <aside v-else ref="sidebar" class="sidebar" aria-label="小屋操作">

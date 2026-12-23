@@ -71,6 +71,8 @@ export function classicAssetFiles() {
     ...catalog.flatMap(good => good.path ? [[goodsFile(good)!, 'assets/' + good.path] as const] : []),
     ...menuIcons.map(icon => ['menu-' + icon, 'assets/control/icons/' + icon] as const),
     ['menu-farm.png', 'assets/active/play/nongchang01.png'],
+    ['menu-community.png', existsSync(join(assetRoot, 'assets/community/icon.png'))
+      ? 'assets/community/icon.png' : 'assets/control/icons/chongwu.png'],
     ['care-terrace.png', 'assets/Background/b0000007.png'],
     ['adopt-snow.png', 'extras/adoption-snow-island.png'],
     ['hatch-shell-blue.png', 'extras/hatch-shell-blue.png'],

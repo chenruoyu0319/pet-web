@@ -5,6 +5,7 @@ import { extname, join } from 'node:path'
 import { goodsFile } from '../src/classic-catalog.ts'
 import { personalCatalog } from './edition-content.ts'
 import { classicFiles, levelBadgeFiles, portraitFiles } from '../src/classic-looks.ts'
+import { roomMenu } from '../src/classic-menu.ts'
 import { assetRoot, classicAssetFiles, hasPersonalAssets } from '../vite.config.ts'
 
 // Check the emitted files, including assets loaded lazily by windows that start closed.
@@ -44,10 +45,13 @@ const mailGift = archive.find(row => row.id === '100010346')
 assert.equal(mailGift?.path, 'img_res/food/100010346.gif')
 assert.equal(goodsFile(mailGift), 'good-100010346.png')
 const icons = archive.map(goodsFile).filter(Boolean)
+const navigation = roomMenu.flatMap(group => [group, ...group.entries])
+for (const entry of navigation) assert.ok(entry.icon, 'Missing menu icon: ' + entry.id)
 const required = [
   ...classicFiles.map(([file]) => file),
   ...portraitFiles.map(([file]) => file),
   ...levelBadgeFiles.map(file => 'profile-' + file),
+  ...navigation.map(entry => entry.id === 'tasks' ? 'daily-task-icon.png' : 'menu-' + entry.icon),
   ...icons,
   'adopt-snow.png', 'hatch-shell-blue.png', 'hatch-shell-violet.png', 'ruffle.js',
 ]

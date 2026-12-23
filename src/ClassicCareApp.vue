@@ -33,10 +33,10 @@ import { beijingDayStart, savedTaskDay } from './classic-day'
 import { autoPondCare, pondNews, pondState, ripePondFish, settlePond, takePondMaster, updatePond, type PondRequest, type PondResult } from './classic-pond'
 import { autoFarmCare, farmNews, farmRipe, settleFarm, type FarmRequest, type FarmResult, updateFarm } from './classic-farm'
 import { holdFarmView, withFarmView } from './classic-farm-presence'
-import { updateEscape, type EscapeRequest, type EscapeResult } from './classic-escape'
+import { escapeProgress, escapeRooms, updateEscape, type EscapeRequest, type EscapeResult } from './classic-escape'
 import { openPinkDiamond, type PinkQuote, type PinkResult } from './classic-pink-diamond'
 import { archivePetMails, deliverPetMail, deliverWelcomeMail, settleMailboxClaim, type MailAttachments } from './classic-mail'
-import { claimSignin, claimSigninBirthday, type SigninQuote } from './classic-signin'
+import { claimSignin, claimSigninBirthday, signinStatus, type SigninQuote } from './classic-signin'
 import { courseFor, studyAvailability, studyBlock, type Subject } from './classic-study'
 import { autoStartWork, autoWorkStatus, beginShift, buyWorkAuto, companionActive, defaultWorkAuto, finishShift, jobsById, receiptRead, shiftIdentity, workBlock, workGains, workRequirements, workWage, type ShiftResult } from './classic-work'
 import type { EconomyDifficulty } from './classic-economy'
@@ -780,6 +780,36 @@ function menuImage(icon: string) {
   return import.meta.env.BASE_URL + '__classic-pet/menu-' + icon
 }
 
+function menuHint(id: MenuEntry['id']) {
+  const current = pet.value
+  if (!current) return ''
+  switch (id) {
+    case 'study': return activeCourse.value ? '正在上课' : '选课与考试'
+    case 'work': return activeJob.value ? '正在打工' : unreadWork.value ? '查看结算' : '挑选工作'
+    case 'travel': return current.trip ? '旅行中' : '出发与相簿'
+    case 'doctor': return displayHealth.value === 5 ? '身体健康' : displayHealth.value ? '身体不适' : '需要急救'
+    case 'pond': {
+      const fish = pondState(current).fish.length
+      return ripeFish.value ? `${ripeFish.value} 尾可收获` : fish ? `养了 ${fish} 尾鱼` : '放养鱼苗'
+    }
+    case 'farm': {
+      const crops = current.farm?.plots.filter(plot => plot.crop && !plot.crop.harvested).length
+      return ripeCrops.value ? `${ripeCrops.value} 块田可收获` : crops ? `种了 ${crops} 块田` : '播种与收获'
+    }
+    case 'games': return '陪企鹅玩一局'
+    case 'room': return `通关 ${escapeProgress(current).cleared} / ${escapeRooms.length}`
+    case 'community': return '百货店委托 · 旅行委托'
+    case 'mail': return unclaimedMail.value ? `${unclaimedMail.value} 封待处理` : '信件与明信片'
+    case 'tasks': {
+      const daily = taskBoardFor(current, 'daily', roomNow.value)
+      const done = daily.filter(task => task.claimed || task.done >= task.target).length
+      return daily.length ? `今日完成 ${done} / ${daily.length}` : '查看活动任务'
+    }
+    case 'signin': return signinStatus(current, roomNow.value).signed ? '今日已签到' : '今日未签到'
+    case 'settings': return growthPaused.value ? '成长已暂停' : '偏好与托管'
+  }
+}
+
 function syncSystemMotion(event: MediaQueryListEvent) {
   systemStill.value = event.matches
 }
@@ -858,6 +888,7 @@ async function changeGrowthPause(pausing: boolean) {
 watch(section, () => sidebar.value?.scrollTo(0, 0), { flush: 'post' })
 
 function selectSection(choice: MenuGroup['id']) {
+  if (section.value === choice) sidebar.value?.scrollTo(0, 0)
   section.value = choice
   panel.value = undefined
   showAmuseHelp.value = false
@@ -2820,8 +2851,9 @@ onUnmounted(() => {
               <label>健康 <ClassicStatMeter label="健康" :value="pet.health" :max="5" :art="artAvailable" /><output>{{ pet.health }} / 5</output></label>
             </div>
           </template>
-          <nav class="feature-links" :data-section="section" :aria-label="`${menu?.label}功能`">
-            <button v-for="entry in menu?.entries" :key="entry.id" class="secondary" type="button"
+          <nav class="room-menu" :data-section="section" :aria-label="`${menu?.label}功能`">
+            <button v-for="entry in menu?.entries" :key="entry.id" class="room-entry" type="button"
+              :data-entry="entry.id" :aria-label="entry.label" :aria-describedby="'menu-hint-' + entry.id"
               :ref="element => {
                 if (entry.id === 'work') workEntryButton = element as HTMLButtonElement | undefined
                 if (entry.id === 'signin') signinButton = element as HTMLButtonElement | undefined
@@ -2832,12 +2864,17 @@ onUnmounted(() => {
                 if (entry.id === 'room') roomEntryButton = element as HTMLButtonElement | undefined
               }"
               :aria-pressed="panel?.id === entry.id" @click="openEntry(entry)">
-              <img v-if="artAvailable && entry.icon" :src="entry.id === 'tasks' ? artRoot + 'daily-task-icon.png' : menuImage(entry.icon)" alt="" width="20" height="20" />
-              {{ entry.label }}
-              <span v-if="entry.id === 'mail' && unclaimedMail" class="category-stock"
-                :aria-label="`${unclaimedMail} 封未处理邮件`">{{ unclaimedMail }}</span>
-              <span v-if="entry.id === 'pond' && ripeFish" class="category-stock" :aria-label="`${ripeFish} 尾可收获`">{{ ripeFish }}</span>
-              <span v-if="entry.id === 'farm' && ripeCrops" class="category-stock" :aria-label="`${ripeCrops} 块田可收获`">{{ ripeCrops }}</span>
+              <span class="room-entry-icon" aria-hidden="true">
+                <img v-if="artAvailable" :src="entry.id === 'tasks' ? artRoot + 'daily-task-icon.png' : menuImage(entry.icon)" alt="" width="32" height="32" />
+                <template v-else>{{ entry.symbol }}</template>
+              </span>
+              <span class="room-entry-copy">
+                <strong>{{ entry.label }}</strong>
+                <small :id="'menu-hint-' + entry.id">{{ menuHint(entry.id) }}</small>
+              </span>
+              <span v-if="entry.id === 'mail' && unclaimedMail" class="room-entry-count" aria-hidden="true">{{ unclaimedMail }}</span>
+              <span v-if="entry.id === 'pond' && ripeFish" class="room-entry-count" aria-hidden="true">{{ ripeFish }}</span>
+              <span v-if="entry.id === 'farm' && ripeCrops" class="room-entry-count" aria-hidden="true">{{ ripeCrops }}</span>
             </button>
           </nav>
           <ClassicSignin v-if="panel?.id === 'signin'" :pet="pet" :now="roomNow" :art="artAvailable" :still="stillMotion" :busy="busy"
@@ -2857,7 +2894,10 @@ onUnmounted(() => {
           <ClassicEscape v-else-if="panel?.id === 'room'" :pet="pet" :now="roomNow" :busy="busy" :block="gameBlock" :still="stillMotion" :muted="muted"
             :update="runEscape" @close="closeEscape" />
           <div v-else-if="panel" class="unavailable">
-            <h2 ref="panelHeading" tabindex="-1">{{ collection ? '餐补图鉴' : panel.label }}</h2>
+            <h2 ref="panelHeading" tabindex="-1" :class="{ 'island-heading': panel.id === 'community' }">
+              {{ collection ? '餐补图鉴' : panel.label }}
+              <small v-if="panel.id === 'community'">每天北京时间 06:00 更新</small>
+            </h2>
             <ClassicWorkCollection v-if="collection" :pet="pet" :art="artAvailable" @back="closeCollection" />
             <template v-else-if="panel.id === 'settings'">
               <div class="activity-state">
@@ -2902,24 +2942,30 @@ onUnmounted(() => {
             <ClassicGameHall v-else-if="panel.id === 'games'" :pet="pet" :block="gameBlock" :save="saveGameActivity" :still="stillMotion" :save-companion="saveCompanionGame"
               :rounds="tasksToday?.board?.counts.gameRound ?? 0" :played-ms="tasksToday?.board?.counts.gameTime ?? 0" />
             <template v-else-if="panel.id === 'community'">
-              <h3>周大饼 · 百货店委托</h3>
-              <p>年轻人要勤快！今天去打一次工，回来我给你算工钱。</p>
-              <p>今日打工 {{ (tasksToday?.count ?? 0) > 0 ? 1 : 0 }} / 1 次 · 北京时间 06:00 更新</p>
-              <button v-if="!tasksToday?.count" class="secondary" type="button" @click="showWork()">去打工</button>
-              <button v-else class="primary" type="button" :disabled="busy || !!tasksToday?.island"
-                @click="claimJobTask('island-work')">{{ tasksToday?.island ? '已领取' : '交付委托' }}</button>
-              <p v-if="tasksToday?.island">获得 {{ tasksToday.island.coins }} 元宝</p>
-              <p v-for="id in tasksToday?.island?.gifts" :key="id">
-                <img v-if="artAvailable && goodsImage(goodsById.get(id))" :src="goodsImage(goodsById.get(id))" alt="" width="24" height="24" />
-                {{ goodsById.get(id)?.name }} × 1
-              </p>
-              <section class="island-travel" aria-label="探险家琼斯的委托">
+              <section class="island-request" aria-label="周大饼的委托">
+                <h3>周大饼 · 百货店委托</h3>
+                <p>年轻人要勤快！今天去打一次工，回来我给你算工钱。</p>
+                <div class="island-action">
+                  <span>今日打工 {{ (tasksToday?.count ?? 0) > 0 ? 1 : 0 }} / 1 次</span>
+                  <button v-if="!tasksToday?.count" class="secondary" type="button" @click="showWork()">去打工</button>
+                  <button v-else class="primary" type="button" :disabled="busy || !!tasksToday?.island"
+                    @click="claimJobTask('island-work')">{{ tasksToday?.island ? '已领取' : '交付委托' }}</button>
+                </div>
+                <p v-if="tasksToday?.island">获得 {{ tasksToday.island.coins }} 元宝</p>
+                <p v-for="id in tasksToday?.island?.gifts" :key="id">
+                  <img v-if="artAvailable && goodsImage(goodsById.get(id))" :src="goodsImage(goodsById.get(id))" alt="" width="24" height="24" />
+                  {{ goodsById.get(id)?.name }} × 1
+                </p>
+              </section>
+              <section class="island-request" aria-label="探险家琼斯的委托">
                 <h3>探险家琼斯 · 旅行委托</h3>
                 <p>岛外的世界更大！今天出门旅游一次，回来讲给我听。</p>
-                <p>今日旅行 {{ Math.min(tripsToday, 1) }} / 1 次 · 北京时间 06:00 更新</p>
-                <button v-if="!tripsToday" class="secondary" type="button" @click="showTrip()">去旅行</button>
-                <button v-else class="primary" type="button" :disabled="busy || !!tasksToday?.islandTravel"
-                  @click="claimJobTask('island-travel')">{{ tasksToday?.islandTravel ? '已领取' : '交付旅行委托' }}</button>
+                <div class="island-action">
+                  <span>今日旅行 {{ Math.min(tripsToday, 1) }} / 1 次</span>
+                  <button v-if="!tripsToday" class="secondary" type="button" @click="showTrip()">去旅行</button>
+                  <button v-else class="primary" type="button" :disabled="busy || !!tasksToday?.islandTravel"
+                    @click="claimJobTask('island-travel')">{{ tasksToday?.islandTravel ? '已领取' : '交付旅行委托' }}</button>
+                </div>
                 <p v-if="tasksToday?.islandTravel">获得 {{ tasksToday.islandTravel.coins }} 元宝</p>
                 <p v-for="id in tasksToday?.islandTravel?.gifts" :key="id">
                   <img v-if="artAvailable && goodsImage(goodsById.get(id))" :src="goodsImage(goodsById.get(id))" alt="" width="24" height="24" />
@@ -3187,7 +3233,13 @@ h3 { font-size: 1.05rem; }
   color: #523e50;
   text-align: center;
 }
-.island-travel { display: grid; justify-items: start; gap: 7px; padding-top: 9px; border-top: 1px solid #e0c9a7; }
+.island-heading, .island-action { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.island-heading small { color: #6c594e; font-size: .87rem; font-weight: 400; }
+.island-request { display: grid; gap: 7px; padding: 12px; border: 1px solid #dec7a8; border-radius: 8px; background: #fff9eb; }
+.island-request p { line-height: 1.5; }
+.island-request img { vertical-align: middle; }
+.island-action { font-size: .95rem; font-variant-numeric: tabular-nums; }
+.island-action button { min-width: 7.75em; min-height: 40px; margin-left: auto; }
 .amuse-help { margin: 0; padding: 8px 14px; background: #fff3d9; }
 .stage-scenery {
   position: absolute;
@@ -3387,18 +3439,71 @@ h3 { font-size: 1.05rem; }
   .sidebar .care-tabs button { gap: 2px; font-size: .9rem; }
   .sidebar .care-tabs img { width: 16px; height: 16px; }
   .sidebar .category-stock { min-width: 1rem; }
-  .sidebar .feature-links[data-section="tools"] .secondary { gap: 3px; padding-inline: 4px; }
 }
 .cabinet .feature-panel { padding: 12px 0 0; }
 .feature-panel > .primary { justify-self: start; }
 .feature-panel .feedback { margin: 0; }
 .feature-links { display: flex; flex-wrap: wrap; gap: 6px; }
-.feature-links[data-section="growth"] { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.feature-links[data-section="growth"] .secondary { padding-inline: 2px; gap: 4px; }
-@media (max-width: 355px) {
-  .feature-links[data-section="growth"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.room-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.room-entry {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 9px; min-width: 0; min-height: clamp(130px, 19svh, 174px); padding: 12px 6px;
+  color: inherit; line-height: 1.35; border-radius: 11px; border: 1px solid #d9bb94;
+  background: linear-gradient(#fffcf3, #fff6e3); box-shadow: 0 2px 0 #e9d4af;
 }
-.feature-links[data-section="tools"] .secondary { padding-inline: 6px; }
+.room-entry-icon {
+  display: grid; place-items: center; flex: none; width: 54px; height: 54px;
+  border-radius: 50%; background: #f9e8c7; box-shadow: inset 0 1px 3px #84562525, 0 1px white;
+  font-size: 1.8rem; line-height: 1;
+}
+.room-entry-icon img { object-fit: contain; }
+.room-entry:is([data-entry="study"], [data-entry="pond"], [data-entry="signin"]) .room-entry-icon { background: #dcf1f6; }
+.room-entry:is([data-entry="travel"], [data-entry="farm"], [data-entry="tasks"]) .room-entry-icon { background: #e2f0d4; }
+.room-entry:is([data-entry="doctor"], [data-entry="room"], [data-entry="mail"]) .room-entry-icon { background: #fbe2d9; }
+.room-entry-copy { display: grid; gap: 4px; }
+.room-entry-copy strong { font-size: 1.16rem; }
+.room-entry-copy small { font-size: .91rem; color: #6c594e; font-variant-numeric: tabular-nums; }
+.room-entry-count {
+  position: absolute; top: 9px; right: 10px; min-width: 1.45em; padding: 1px 4px; box-sizing: border-box;
+  font-size: .84rem; font-weight: 650; border-radius: 12px; color: white; background: #ab4835;
+}
+.room-entry[data-entry="community"] {
+  grid-column: 1 / -1; flex-direction: row; justify-content: flex-start; gap: 14px;
+  text-align: left; min-height: 88px; padding-inline: 18px;
+}
+.room-entry[data-entry="community"]::after {
+  content: ""; width: 9px; height: 9px; border: solid #96745c; border-width: 2px 2px 0 0;
+  transform: rotate(45deg); margin: 0 5px 0 auto;
+}
+.room-entry:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  border-color: #9879a2; background: #f5ebf7; box-shadow: 0 2px 0 #dbbedc; color: #543760;
+}
+.room-entry:active { box-shadow: inset 0 2px 4px #60337520; }
+@media (max-width: 900px), (max-height: 660px) {
+  .room-menu { gap: 9px; }
+  .room-entry { min-height: 110px; padding-block: 9px; gap: 6px; }
+  .room-entry-icon { width: 42px; height: 42px; font-size: 1.55rem; }
+  .room-entry-icon img { width: 27px; height: 27px; }
+  .room-entry-copy strong { font-size: 1.05rem; }
+  .room-entry-copy small { font-size: .84rem; }
+  .room-entry[data-entry="community"] { gap: 10px; min-height: 72px; padding-inline: 12px; }
+  .room-entry-count { top: 4px; right: 4px; font-size: .76rem; }
+}
+/* Only in-panel pages need a smaller switcher. Modal windows keep their launch targets in place. */
+.room-menu:has(+ .unavailable) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 56px), 1fr)); gap: 6px;
+}
+.room-menu:has(+ .unavailable) .room-entry {
+  grid-column: auto; flex-direction: column; justify-content: center; gap: 3px;
+  min-height: 64px; padding: 5px 1px; border-radius: 7px; box-shadow: none;
+}
+.room-menu:has(+ .unavailable) .room-entry-icon {
+  width: 23px; height: 23px; background: none; box-shadow: none; font-size: 1.25rem;
+}
+.room-menu:has(+ .unavailable) img { width: 22px; height: 22px; }
+.room-menu:has(+ .unavailable) strong { font-size: .95rem; font-weight: 550; }
+.room-menu:has(+ .unavailable) small, .room-menu:has(+ .unavailable) .room-entry::after { display: none; }
+.room-menu:has(+ .unavailable) .room-entry-count { top: 2px; right: 2px; font-size: .72rem; }
 .sidebar > .feature-panel .unavailable { row-gap: 9px; }
 .sidebar .supplies-settings p { color: #5e516d; font-size: .94rem; line-height: 1.5; }
 .activity-state { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid #e0c9a7; }
